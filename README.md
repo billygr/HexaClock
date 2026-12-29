@@ -98,82 +98,27 @@ You will find the `*.stl` files in the `/3d-model` folder.
 In order to compile and upload the code to your ESP, you will need [VS Code](https://code.visualstudio.com/Download) installed. You will also need [PlatformIO](https://platformio.org/platformio-ide), a VS Code extension for embedded C/C++ development.
 
 ### Setup and upload
-You can clone the [WLED-HexClock](https://github.com/Bulduper/WLED-HexClock.git) repository forked from the original WLED **[recommended]**. It already includes all the necessary changes to the code. Note that the fork might not have the latest version of the core.
-If you choose this method, go directly to the **step 10**.
+Clone the [WLED-HexClock](https://github.com/billygr/HexaClock.git) repository. It already includes WLED submodule .
 
-If you prefer to work on the vanilla WLED follow all the steps:
+1. Execute the following after clone
+```console
 
-1. Clone the original WLED by Aircoookie repository `git clone https://github.com/Aircoookie/WLED.git`.
-
-2. Copy the `usermod_v2_hexa_clock` folder and paste into the original `WLED/usermods` folder. 
-
-3. To `WLED/wled00/wled.h` add `WLED_GLOBAL int8_t currentLedmap _INIT(-1);` (around line 240)
-```cpp
-// Global Variable definitions
-WLED_GLOBAL int8_t currentLedmap _INIT(-1);
-WLED_GLOBAL char versionString[] _INIT(TOSTRING(WLED_VERSION));
+foo
 ```
 
-4. And to `WLED/wled00/wled.cpp` add `currentLedmap = loadLedmap;` (around line 177)
-```cpp
-  if (loadLedmap >= 0) {
-    if (!strip.deserializeMap(loadLedmap) && strip.isMatrix && loadLedmap == 0) strip.setUpMatrix();
-    currentLedmap = loadLedmap;
-    loadLedmap = -1;
-  }
-```
-5. To `WLED/wled00/usermods_list.cpp` add `#ifdef USERMOD_HEXA_CLOCK
-  #include "../usermods/usermod_v2_hexa_clock/usermod_v2_hexa_clock.h"
-#endif` (around line 176)
-```cpp
-#endif
-
-#ifdef USERMOD_HEXA_CLOCK
-  #include "../usermods/usermod_v2_hexa_clock/usermod_v2_hexa_clock.h"
-#endif
-
-#if defined(WLED_USE_SD_MMC) || defined(WLED_USE_SD_SPI)
-```
-6. To `WLED/wled00/usermods_list.cpp` add `usermods.add(new HexaClock());` (around line 202)
-```cpp
-void registerUsermods()
-{
-/*
-   * Add your usermod class name here
-   * || || ||
-   * \/ \/ \/
-   */
-  #ifdef USERMOD_HEXA_CLOCK
-  usermods.add(new HexaClock());
-  #endif
-  //usermods.add(new MyExampleUsermod());
-```
-7. To `WLED/wled00/const.h` add `#define USERMOD_ID_HEXA_CLOCK             41     // Usermod Hexa-Clock` (around line 155)
-```cpp
-#define USERMOD_ID_STAIRWAY_WIPE         44     //Usermod "stairway-wipe-usermod-v2.h"
-#define USERMOD_ID_HEXA_CLOCK            45     //Usermod Hexa-Clock
-//Access point behavior
-```
-8. Comment out line 14 in `WLED/platform.ini`. **Make sure that all `default_envs` are commented out in the main platformio.ini file**.
-```ini
-# CI binaries
-;; default_envs = nodemcuv2, esp8266_2m, esp01_1m_full, esp32dev, esp32_eth # ESP32 variant builds are temporarily excluded from CI due to toolchain issues on the GitHub Actions Linux environment
-;default_envs = nodemcuv2, esp8266_2m, esp01_1m_full, esp32dev, esp32_eth, lolin_s2_mini, esp32c3dev, esp32s3dev_8MB
-```
-9. Copy the `usermod_v2_hexa_clock/platformio_override.ini` file into the main `WLED` folder (next to `WLED/platformio.ini`).
-10. Choose your board in `platformio_override.ini`
+2. Choose your board in `platformio_override.ini`
 ```toml
 [platformio]
 # Choose depending on your board type (ESP8266 or ESP32)
 default_envs = HexaClock_ESP8266
 ; default_envs = HexaClock_ESP32
 ```
-11. Make sure that the power supply is disconnected
-12. Connect the jumper
-13. \* Connect the FTDI programmer to your PC via USB cable and to the ESP via PCB pins.
-14. \* Press both RST and FLASH simultaneously, then release RST, then release FLASH buttons. This will make the board enter flash mode.
-15. Upload the code to ESP
-16. After the upload is done, disconnect the jumper and the FTDI programmer
+3. Make sure that the power supply is disconnected
+4. Connect the jumper
+5. \* Connect the FTDI programmer to your PC via USB cable and to the ESP via PCB pins.
+6. \* Press both RST and FLASH simultaneously, then release RST, then release FLASH buttons. This will make the board enter flash mode.
+7. Upload the code to ESP
+8. After the upload is done, disconnect the jumper and the FTDI programmer
 
 \* Required for non-dev boards only
 
