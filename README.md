@@ -102,8 +102,14 @@ Clone the [WLED-HexClock](https://github.com/billygr/HexaClock.git) repository. 
 
 1. Execute the following after clone
 ```console
+cd HexaClock
+git submodule update --init
+mkdir WLED/usermods/usermod_v2_hexa_clock
+cp usermod_v2_hexa_clock/usermod_v2_hexa_clock.* WLED/usermods/usermod_v2_hexa_clock
+cp usermod_v2_hexa_clock/library.json WLED/usermods/usermod_v2_hexa_clock
+cp usermod_v2_hexa_clock/digits.h WLED/usermods/usermod_v2_hexa_clock
+cp usermod_v2_hexa_clock/platformio_override.ini WLED/
 
-foo
 ```
 
 2. Choose your board in `platformio_override.ini`
